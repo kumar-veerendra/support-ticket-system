@@ -2,6 +2,25 @@
 
 A full-stack support ticket system with AI-powered ticket classification.
 
+## Screenshots
+
+### 🎫 Ticket List (Empty)
+![Ticket List Empty](screenshots/01-tickets-empty.png)
+
+### 🎫 Ticket List with Entries
+![Ticket List with Entry](screenshots/02-tickets-with-entry.png)
+
+### 📝 Submit a Ticket
+![New Ticket Form](screenshots/05-new-ticket-form.png)
+
+### 🤖 AI Auto-Suggestion in Action
+![AI Suggestion](screenshots/03-ai-suggestion.png)
+
+### 📊 Stats Dashboard
+![Dashboard](screenshots/04-dashboard.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -9,7 +28,7 @@ A full-stack support ticket system with AI-powered ticket classification.
 | Backend | Django 4.2 + Django REST Framework |
 | Database | PostgreSQL 15 |
 | Frontend | React 18 |
-| LLM | Anthropic Claude (claude-haiku-4-5) |
+| LLM | Google Gemini (gemini-1.5-flash) |
 | Infrastructure | Docker + Docker Compose |
 
 ---
@@ -18,19 +37,19 @@ A full-stack support ticket system with AI-powered ticket classification.
 
 ### 1. Prerequisites
 - Docker & Docker Compose installed
-- An Anthropic API key ([get one here](https://console.anthropic.com/))
+- An Anthropic API key ([get one free here](https://aistudio.google.com/apikey))
 
 ### 2. Set your API key
 
 ```bash
 cp .env.example .env
-# Edit .env and set your ANTHROPIC_API_KEY
+# Edit .env and set your GEMINI_API_KEY
 ```
 
 Or export it inline:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export GEMINI_API_KEY=AIzaSy-your-key-here
 ```
 
 ### 3. Run the app
@@ -58,13 +77,13 @@ docker-compose up --build
 
 ---
 
-## LLM Choice: Anthropic Claude (claude-haiku-4-5)
+## LLM Choice: Google Gemini (gemini-1.5-flash)
 
-**Why Anthropic?**
-- Native Python SDK with clean async support
-- claude-haiku-4-5 is extremely fast and cheap for short classification tasks
+**Why Gemini?**
+- Free tier with 1500 requests/day — no credit card needed
+- Fast response times for short classification tasks
 - Reliable JSON output when prompted correctly
-- The same provider that powers many enterprise support tools
+- Easy setup with a single Google account
 
 **Prompt design:**
 The classification prompt (`backend/tickets/llm.py`) is explicit about valid enum values, provides category/priority definitions, and instructs the model to return *only* a JSON object. This minimises hallucinated values and parse failures.
