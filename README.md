@@ -11,13 +11,13 @@ A full-stack support ticket system with AI-powered ticket classification.
 ![Ticket List with Entry](screenshots/02-tickets-with-entry.png)
 
 ### 📝 Submit a Ticket
-![New Ticket Form](screenshots/05-new-ticket-form.png)
+![New Ticket Form](screenshots/03-new-ticket-form.png)
 
 ### 🤖 AI Auto-Suggestion in Action
-![AI Suggestion](screenshots/03-ai-suggestion.png)
+![AI Suggestion](screenshots/04-ai-suggestion.png)
 
 ### 📊 Stats Dashboard
-![Dashboard](screenshots/04-dashboard.png)
+![Dashboard](screenshots/05-dashboard.png)
 
 ---
 
